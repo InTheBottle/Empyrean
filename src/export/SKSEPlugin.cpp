@@ -6,7 +6,7 @@
 #include "Serialization/Serde.h"
 #include "Settings/INI/INISettings.h"
 #include "Settings/JSON/JSONSettings.h"
-#include "Hooks/Destruction.h"
+#include "Hooks/Enchanting.h"
 #include "Hooks/Smithing.h"
 #include "hooks/Block.h"
 #include "Hooks/Lockpicking.h"
@@ -37,6 +37,7 @@ static void MessageEventCallback(SKSE::MessagingInterface::Message* a_msg)
 		Hooks::Lockpicking::LoadData();
 		Hooks::LocationalDamage::LoadData();
 		Hooks::Masterwork::LoadData();
+		Hooks::Enchanting::InstallHooks();
 
 		SECTION_SEPARATOR;
 		Data::RecipeGenerator::Run();
@@ -79,7 +80,7 @@ SKSEPluginInfo(
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse, { .trampoline = true, .trampolineSize = 453 });
-	logger::info("Author: Steelfeathers & SeaSparrow"sv);
+	logger::info("Author: Steelfeathers, SeaSparrow, and Bottle"sv);
 	logger::info("Runtime: {} ({})"sv, REL::Module::get().version().string(), REL::Module::IsVR() ? "VR"sv : REL::Module::IsAE() ? "AE"sv : "SE"sv);
 	SECTION_SEPARATOR;
 
